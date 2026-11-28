@@ -45,9 +45,7 @@ func (kbd *I2CKbd) Event() (KeyDetail, error) {
 	key.Action = EventType(kbd.read[0])
 	key.Key = kbd.read[1]
 
-	//fmt.Printf("Event() = B: %s.\n", key)
 	key.Copy(kbd.LastKey)
-	//fmt.Printf("Event() = A: %s.\n", key)
 
 	switch key.Action {
 	case EVENT_DOWN:
@@ -55,8 +53,6 @@ func (kbd *I2CKbd) Event() (KeyDetail, error) {
 			key.Set()
 			kbd.LastKey.SetFromKey(key)
 		}
-		fmt.Printf("Event() = R: %s.\n", key)
-		fmt.Printf("Event() = L: %s.\n", kbd.LastKey)
 		return key, nil
 	case EVENT_HELD:
 		return key, nil
